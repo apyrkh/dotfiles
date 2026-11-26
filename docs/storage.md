@@ -59,11 +59,10 @@ Sage HDD
 ├── @Mac-backup             copy of the laptop, written ONLY by backup-hdd
 │   ├── .backup-target      marker, backup-hdd refuses to run without it
 │   ├── @Archive  @Media  @Memories  @Personal  @Projects  @Vault  @Work
-│   ├── @Cloud/GoogleDrive  <- ~/My Drive
-│   ├── @Cloud/iCloud       <- iCloud Drive
+│   ├── @Cloud/GoogleDrive  <- only @Access, @Finance, @Library from ~/My Drive
 │   └── _deleted/YYYY-MM-DD files deleted or replaced on the laptop, kept 90 days
-├── @Media                  HDD only: music, movies, audiobooks, kids audio/video
-├── @Memories               HDD only: older years
+├── @Media_archive          HDD only: music, movies, audiobooks, kids audio/video
+├── @Memories_archive       HDD only: older years
 ├── @Personal_archive       HDD only
 ├── __Hanna                 HDD only
 └── __windows               HDD only
@@ -71,8 +70,9 @@ Sage HDD
 
 Rules:
 
-- Everything under `@Mac-backup` is a copy. Never edit it by hand. Paths match `~`, so a restore is a plain copy back.
-- Everything else on the HDD exists only there (one copy). Edit it by hand.
+- `@Mac-backup/...` is a copy of the laptop. Never edit it by hand. Paths match `~`, so a restore is a plain copy back.
+- `@..._archive` and `__...` exist only on the HDD (one copy). Edit them by hand.
+- Cloud drives are copied only in part: the important Google Drive folders. The rest lives in the cloud.
 - Git repos are not copied: the remote is their backup. Push often.
 - Not copied: `node_modules`, `.next`, `dist`, `.cache`, macOS junk files.
 
@@ -82,7 +82,7 @@ Rules:
 
 - Weekly: connect the HDD and run `backup-hdd` (`backup-hdd -n` for a dry run). See [rsync.md](tldr/rsync.md).
 - When a period is closed (e.g. a finished year of photos): move it from the laptop to the
-  HDD-only folder (`Sage HDD/@Memories`), then remove it from the laptop.
+  HDD-only folder (`Sage HDD/@Memories_archive`), then remove it from the laptop.
 
 ---
 

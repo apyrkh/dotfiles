@@ -21,8 +21,10 @@ backup-hdd() {
     "$HOME/@Projects:@Projects"
     "$HOME/@Vault:@Vault"
     "$HOME/@Work:@Work"
-    "$HOME/My Drive:@Cloud/GoogleDrive"
-    "$HOME/Library/Mobile Documents/com~apple~CloudDocs:@Cloud/iCloud"
+    # cloud drives: only the important folders, the rest lives in the cloud
+    "$HOME/My Drive/@Access:@Cloud/GoogleDrive/@Access"
+    "$HOME/My Drive/@Finance:@Cloud/GoogleDrive/@Finance"
+    "$HOME/My Drive/@Library:@Cloud/GoogleDrive/@Library"
   )
 
   # A leading "/" anchors the pattern to the root of each source
@@ -51,7 +53,10 @@ backup-hdd() {
 
   # exFAT has no owners, permissions or symlinks, so -rt instead of -a.
   # --modify-window: exFAT time precision.
-  local -a opts=(-rt --modify-window=1 --delete --mkpath --info=progress2,stats1)
+  # --iconv: macOS exFAT lists names decomposed (NFD) while APFS keeps them
+  # composed (NFC); without it every "ż", "ё"... file looks new on each run.
+  local -a opts=(-rt --modify-window=1 --delete --mkpath --iconv=utf-8,utf-8-mac
+    --info=progress2,stats1)
   local pattern
   for pattern in $excludes; do
     opts+=(--exclude="$pattern")
@@ -71,11 +76,11 @@ backup-hdd() {
 
   if (( ! ${#dry} )); then
     # macOS tags every written file with com.apple.provenance; exFAT stores it
-    # as a ._ file next to each copy, so drop them (excluded above, never synced)
-    find "$dest" -type f -name '._*' -delete
-    if [[ -d "$dest/_deleted" ]]; then
-      find "$dest/_deleted" -mindepth 1 -maxdepth 1 -type d -mtime +$keep_days -exec rm -rf {} +
-    fi
+    # as a ._ file next to each copy, so drop them (excluded above, never synced).
+    # Errors are sidecars macOS already removed together with their file.
+    /usr/bin/find "$dest" -type f -name '._*' -delete 2>/dev/null
+    /usr/bin/find "$dest/_deleted" -mindepth 1 -maxdepth 1 -type d -mtime +$keep_days \
+      -exec rm -rf {} + 2>/dev/null
   fi
 
   print "\n==> Free space on HDD"
