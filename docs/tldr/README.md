@@ -7,6 +7,10 @@ tool you need, the commands work as-is.
 
 - `gh` — [gh.md](gh.md)
 
+## Backup
+
+- `rsync`, `backup-hdd` — [rsync.md](rsync.md)
+
 ## Compress or convert media
 
 | Input                | Read                             |

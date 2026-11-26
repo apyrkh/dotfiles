@@ -72,6 +72,7 @@ vv() {
 
 # === CUSTOM SCRIPTS ===
 source ~/.config/zsh/scripts/timed.zsh  # time wrapper with formatted output (timed)
+source ~/.config/zsh/scripts/backup.zsh # copy laptop data to the external HDD (backup-hdd)
 
 # === LOCAL OVERRIDES ===
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
