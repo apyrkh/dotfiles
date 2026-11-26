@@ -49,8 +49,8 @@ backup-hdd() {
     return 1
   fi
 
-  # exFAT has no owners, permissions or symlinks, so -rt instead of -a;
-  # no -X, so no ._* files are written. --modify-window: exFAT time precision.
+  # exFAT has no owners, permissions or symlinks, so -rt instead of -a.
+  # --modify-window: exFAT time precision.
   local -a opts=(-rt --modify-window=1 --delete --mkpath --info=progress2,stats1)
   local pattern
   for pattern in $excludes; do
@@ -69,8 +69,13 @@ backup-hdd() {
       "$src/" "$dest/$target/" || rc=1
   done
 
-  if (( ! ${#dry} )) && [[ -d "$dest/_deleted" ]]; then
-    find "$dest/_deleted" -mindepth 1 -maxdepth 1 -type d -mtime +$keep_days -exec rm -rf {} +
+  if (( ! ${#dry} )); then
+    # macOS tags every written file with com.apple.provenance; exFAT stores it
+    # as a ._ file next to each copy, so drop them (excluded above, never synced)
+    find "$dest" -type f -name '._*' -delete
+    if [[ -d "$dest/_deleted" ]]; then
+      find "$dest/_deleted" -mindepth 1 -maxdepth 1 -type d -mtime +$keep_days -exec rm -rf {} +
+    fi
   fi
 
   print "\n==> Free space on HDD"
