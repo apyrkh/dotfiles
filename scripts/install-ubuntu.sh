@@ -107,6 +107,7 @@ fi
 
 apt_install git-filter-repo     # rewrite history across all commits (purge a secret, drop refs)
 apt_install tree
+apt_install rsync
 # eza — not in apt; tarball with a single binary inside
 if ! command -v eza &>/dev/null; then
     echo "==> Installing eza..."

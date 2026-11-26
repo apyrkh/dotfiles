@@ -33,6 +33,7 @@ brew install gh                 # GitHub CLI
 brew install lazygit
 brew install git-filter-repo   # rewrite history across all commits (purge a secret, drop refs)
 brew install tree
+brew install rsync              # rsync 3; macOS ships openrsync (2.6.9-compatible, no --info=progress2)
 brew install eza                # modern ls replacement
 brew install zoxide             # zi
 brew install fx                 # json viewer and processor, https://fx.wtf
