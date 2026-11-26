@@ -153,6 +153,7 @@ docker rm -f <container-id>                            # stop & remove it
 ## Docs
 
 - [Storage layout](docs/storage.md)
+- [Browsers](docs/browsers.md) — Safari vs Chrome roles, bookmarks
 - [tldr notes](docs/tldr/) — quick usage examples for installed CLI tools
 
 ## Misc

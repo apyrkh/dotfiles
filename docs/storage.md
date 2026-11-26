@@ -1,49 +1,96 @@
 # Storage Layout
 
-This document defines the structure of the home directory, ensuring clarity, safety, and long-term maintainability across multiple machines.
+Where personal data lives: the laptop, iCloud Drive, Google Drive and the external HDD.
+Only folders we create are listed. System folders (Desktop, Documents, …) and folders made by
+apps (Google Drive's own links, Gemini Gems, …) are out of scope.
 
 ---
 
-## Cloud Storage
+## Roles
 
-iCloud:
-- Personal documents, notes, identity, assets
-- Optimized for Apple ecosystem and offline access
-
-Google Drive:
-- Financial records, shared docs, browser-first workflows
-- Google Docs / Sheets as primary format
+- Laptop `~/@*`: active data and git projects.
+- iCloud Drive: live notes in Markdown. Apple devices, works offline.
+- Google Drive: documents, identity, finance, assets, library, password vault.
+  Mirror mode, so there is a full local copy in `~/My Drive`.
+- External HDD ("Sage HDD"): a copy of the laptop (`@Mac-backup`) plus old data that lives only there.
 
 ---
 
-## Directory Layout
-
-User-managed content is grouped under `@`-prefixed directories for organizational consistency:
+## Laptop
 
 ```text
 ~
 ├── .dotfiles
-├── @Archive
+├── @Archive        closed cases, one folder per case
 ├── @Cloud
-│   ├── iCloud        -> ~/Library/Mobile Documents/com~apple~CloudDocs
+│   ├── iCloud      -> ~/Library/Mobile Documents/com~apple~CloudDocs
 │   │   ├── @Focus
 │   │   ├── @Notes
-│   │   ├── @Projects
-│   │   ├── @Tmp
-│   └── GoogleDrive   -> ~/Library/CloudStorage/GoogleDrive-*/My Drive
-│       ├── __identity
-│       ├── @Access
-│       ├── @Assets
+│   │   ├── @Projects     notes and docs only, code lives in git
+│   │   └── @Tmp
+│   └── GoogleDrive -> ~/My Drive
+│       ├── __identity    IDs, residence, civil documents
+│       ├── @Access       KeePass vault
+│       ├── @Assets       images, avatars
 │       ├── @Docs
-│       ├── @Finance
-│       ├── @Library
+│       ├── @Finance      income, PIT/ZUS, stocks, invoices
+│       ├── @Library      books, manuals
 │       └── @Tmp
-├── @Media
-├── @Personal
-├── @Projects
-├── @Tmp
-└── @Vault
+├── @Media          own video and content projects
+├── @Memories       current photos and videos
+├── @Personal       hobbies, learning, children
+├── @Projects       git repos as <host>/<owner>/<repo>
+│   ├── _archive    old projects, not in git
+│   └── _playground
+├── @Tmp            scratch, safe to empty
+├── @Vault          long-lived sensitive records (property, family)
+└── @Work           active work projects
 ```
+
+Google Drive (Mirror mode) keeps its real folder in `~/My Drive` and creates its own links
+(`~/Google Drive`, the Finder sidebar entry). Don't change them; only `~/@Cloud/GoogleDrive` is ours.
+
+---
+
+## External HDD
+
+```text
+Sage HDD
+├── @Mac-backup             copy of the laptop, written ONLY by backup-hdd
+│   ├── .backup-target      marker, backup-hdd refuses to run without it
+│   ├── @Archive  @Media  @Memories  @Personal  @Projects  @Vault  @Work
+│   ├── @Cloud/GoogleDrive  <- ~/My Drive
+│   ├── @Cloud/iCloud       <- iCloud Drive
+│   └── _deleted/YYYY-MM-DD files deleted or replaced on the laptop, kept 90 days
+├── @Media                  HDD only: music, movies, audiobooks, kids audio/video
+├── @Memories               HDD only: older years
+├── @Personal_archive       HDD only
+├── __Hanna                 HDD only
+└── __windows               HDD only
+```
+
+Rules:
+
+- Everything under `@Mac-backup` is a copy. Never edit it by hand. Paths match `~`, so a restore is a plain copy back.
+- Everything else on the HDD exists only there (one copy). Edit it by hand.
+- Git repos are not copied: the remote is their backup. Push often.
+- Not copied: `node_modules`, `.next`, `dist`, `.cache`, macOS junk files.
+
+---
+
+## Routine
+
+- Weekly: connect the HDD and run `backup-hdd` (`backup-hdd -n` for a dry run). See [rsync.md](tldr/rsync.md).
+- When a period is closed (e.g. a finished year of photos): move it from the laptop to the
+  HDD-only folder (`Sage HDD/@Memories`), then remove it from the laptop.
+
+---
+
+## Naming
+
+- `@` marks a top-level user folder. A `_` or `__` prefix pins a folder to the top.
+- Date prefix: `YYYY-topic` when the month does not matter, `YYYYMM-topic` when it does.
+  Both sort in time order (`2026-x` comes before `202602-x`).
 
 ---
 
@@ -52,5 +99,5 @@ User-managed content is grouped under `@`-prefixed directories for organizationa
 ```bash
 mkdir -p ~/@Cloud
 ln -sn ~/Library/Mobile\ Documents/com~apple~CloudDocs ~/@Cloud/iCloud
-ln -sn ~/Library/CloudStorage/GoogleDrive-*/My\ Drive ~/@Cloud/GoogleDrive
+ln -sfn ~/My\ Drive ~/@Cloud/GoogleDrive
 ```
