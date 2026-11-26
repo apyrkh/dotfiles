@@ -2,17 +2,21 @@
 # Usage:
 #   backup-hdd [-n]
 # Options:
-#   -n dry run: list what would be copied, replaced or deleted
+#   -n dry run: show what changed since the last backup, copy nothing
 # Notes:
-#   Target is "/Volumes/Sage HDD/@Mac-backup"; it must contain a .backup-target marker.
-#   It is an exact copy: files deleted or replaced on the laptop move to
-#   @Mac-backup/_deleted/<date>/ and are pruned after 90 days.
+#   Each run makes a fresh full copy and keeps the one before it:
+#     @Mac-backup           latest state of the laptop
+#     @Mac-backup-prev      state from the run before
+#   The old previous copy is removed only after the new copy succeeds.
+#   The HDD must have a .backup-target marker in its root.
 #   Git repos are skipped, their remote is the backup. Layout: ~/.dotfiles/docs/storage.md
 backup-hdd() {
-  local dest="/Volumes/Sage HDD/@Mac-backup"
-  local keep_days=90
+  local hdd="/Volumes/Sage HDD"
+  local current="$hdd/@Mac-backup"
+  local previous="$hdd/@Mac-backup-prev"
+  local incoming="$hdd/@Mac-backup-incomplete"
 
-  # "source:target", target is relative to $dest
+  # "source:target", target is relative to the backup folder
   local sources=(
     "$HOME/@Archive:@Archive"
     "$HOME/@Media:@Media"
@@ -35,15 +39,15 @@ backup-hdd() {
     "node_modules/" ".next/" "dist/" ".cache/" ".DS_Store" "._*" $'Icon\r'
   )
 
-  local -a dry=()
+  local dry=0
   case "$1" in
     "") ;;
-    -n) dry=(--dry-run --itemize-changes) ;;
+    -n) dry=1 ;;
     *) print -u2 "Usage: backup-hdd [-n]"; return 1 ;;
   esac
 
-  if [[ ! -f "$dest/.backup-target" ]]; then
-    print -u2 "backup-hdd: $dest/.backup-target not found (HDD not connected?)"
+  if [[ ! -f "$hdd/.backup-target" ]]; then
+    print -u2 "backup-hdd: $hdd/.backup-target not found (HDD not connected?)"
     return 1
   fi
   if ! rsync --version 2>/dev/null | head -1 | grep -q 'version 3\.'; then
@@ -54,15 +58,29 @@ backup-hdd() {
   # exFAT has no owners, permissions or symlinks, so -rt instead of -a.
   # --modify-window: exFAT time precision.
   # --iconv: macOS exFAT lists names decomposed (NFD) while APFS keeps them
-  # composed (NFC); without it every "ż", "ё"... file looks new on each run.
-  local -a opts=(-rt --modify-window=1 --delete --mkpath --iconv=utf-8,utf-8-mac
-    --info=progress2,stats1)
+  # composed (NFC); without it every "ż", "ё"... file looks changed.
+  local -a opts=(-rt --modify-window=1 --mkpath --iconv=utf-8,utf-8-mac)
   local pattern
   for pattern in $excludes; do
     opts+=(--exclude="$pattern")
   done
 
-  local today="$(date +%F)" pair src target rc=0
+  local pair src target rc=0
+
+  if (( dry )); then
+    print "Changes since the last backup ($current):"
+    for pair in $sources; do
+      src="${pair%:*}" target="${pair##*:}"
+      [[ -d "$src" ]] || continue
+      rsync $opts --delete --dry-run --itemize-changes "$src/" "$current/$target/" |
+        grep -v '^\.d' | sed "s|^|  $target: |"
+    done
+    return 0
+  fi
+
+  # Leftover from an interrupted run
+  rm -rf "$incoming" || { print -u2 "backup-hdd: cannot remove $incoming"; return 1; }
+
   for pair in $sources; do
     src="${pair%:*}" target="${pair##*:}"
     if [[ ! -d "$src" ]]; then
@@ -70,20 +88,23 @@ backup-hdd() {
       continue
     fi
     print "\n==> $src -> $target"
-    rsync $opts $dry --backup --backup-dir="$dest/_deleted/$today/$target" \
-      "$src/" "$dest/$target/" || rc=1
+    rsync $opts --info=progress2,stats1 "$src/" "$incoming/$target/" || rc=1
   done
 
-  if (( ! ${#dry} )); then
-    # macOS tags every written file with com.apple.provenance; exFAT stores it
-    # as a ._ file next to each copy, so drop them (excluded above, never synced).
-    # Errors are sidecars macOS already removed together with their file.
-    /usr/bin/find "$dest" -type f -name '._*' -delete 2>/dev/null
-    /usr/bin/find "$dest/_deleted" -mindepth 1 -maxdepth 1 -type d -mtime +$keep_days \
-      -exec rm -rf {} + 2>/dev/null
+  if (( rc )); then
+    print -u2 "\nbackup-hdd: copy failed; $current and $previous are untouched"
+    return 1
   fi
 
-  print "\n==> Free space on HDD"
-  df -h "$dest" | tail -1
-  return $rc
+  # macOS tags every written file with com.apple.provenance; exFAT stores it
+  # as a ._ file next to each copy. Errors are sidecars already removed with their file.
+  /usr/bin/find "$incoming" -type f -name '._*' -delete 2>/dev/null
+
+  # Rotate: incomplete -> current -> previous, drop the old previous
+  rm -rf "$previous" || { print -u2 "backup-hdd: cannot remove $previous"; return 1; }
+  [[ -d "$current" ]] && mv "$current" "$previous"
+  mv "$incoming" "$current"
+
+  print "\n==> Done: $current (previous state: $previous)"
+  df -h "$hdd" | tail -1
 }

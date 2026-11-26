@@ -34,8 +34,8 @@ rsync -rt --modify-window=1 src/ /Volumes/Disk/dest/
 [storage.md](../storage.md).
 
 ```bash
-backup-hdd -n    # dry run: review what would be copied, replaced or deleted
-backup-hdd       # run the backup
+backup-hdd -n    # what changed since the last backup (copies nothing)
+backup-hdd       # fresh full copy -> @Mac-backup, old one -> @Mac-backup-prev
 ```
 
 For more: `man rsync`

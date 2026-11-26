@@ -56,11 +56,11 @@ Google Drive (Mirror mode) keeps its real folder in `~/My Drive` and creates its
 
 ```text
 Sage HDD
-├── @Mac-backup             copy of the laptop, written ONLY by backup-hdd
-│   ├── .backup-target      marker, backup-hdd refuses to run without it
+├── .backup-target          marker, backup-hdd refuses to run without it
+├── @Mac-backup             latest copy of the laptop, written ONLY by backup-hdd
 │   ├── @Archive  @Media  @Memories  @Personal  @Projects  @Vault  @Work
-│   ├── @Cloud/GoogleDrive  <- only @Access, @Finance, @Library from ~/My Drive
-│   └── _deleted/YYYY-MM-DD files deleted or replaced on the laptop, kept 90 days
+│   └── @Cloud/GoogleDrive  <- only @Access, @Finance, @Library from ~/My Drive
+├── @Mac-backup-prev        the copy before it (one previous state, complete)
 ├── @Media_archive          HDD only: music, movies, audiobooks, kids audio/video
 ├── @Memories_archive       HDD only: older years
 ├── @Personal_archive       HDD only
@@ -70,7 +70,9 @@ Sage HDD
 
 Rules:
 
-- `@Mac-backup/...` is a copy of the laptop. Never edit it by hand. Paths match `~`, so a restore is a plain copy back.
+- `@Mac-backup` and `@Mac-backup-prev` are copies of the laptop. Never edit them by hand. Paths match `~`, so a restore is a plain copy back.
+- Each `backup-hdd` run makes a fresh full copy, then rotates: new -> `@Mac-backup`, old `@Mac-backup` -> `@Mac-backup-prev`, the older one is removed.
+  If a run fails, `@Mac-backup-incomplete` is left and both copies stay untouched.
 - `@..._archive` and `__...` exist only on the HDD (one copy). Edit them by hand.
 - Cloud drives are copied only in part: the important Google Drive folders. The rest lives in the cloud.
 - Git repos are not copied: the remote is their backup. Push often.
@@ -80,7 +82,8 @@ Rules:
 
 ## Routine
 
-- Weekly: connect the HDD and run `backup-hdd` (`backup-hdd -n` for a dry run). See [rsync.md](tldr/rsync.md).
+- Every few months: connect the HDD, run `backup-hdd -n` (what changed since the last backup), then `backup-hdd`.
+  See [rsync.md](tldr/rsync.md).
 - When a period is closed (e.g. a finished year of photos): move it from the laptop to the
   HDD-only folder (`Sage HDD/@Memories_archive`), then remove it from the laptop.
 
