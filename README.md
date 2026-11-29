@@ -84,11 +84,17 @@ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 ssh-add ~/.ssh/id_rsa
 ```
 
+Email per host folder; git refuses to commit anywhere else. Later include wins.
+
 ```gitconfig
 # ~/.gitconfig.local (untracked)
 [user]
   name = <NAME>
-  email = <EMAIL>
+  useConfigOnly = true
+[includeIf "gitdir:~/@Projects/github.com/"]
+  path = ~/.gitconfig.github      # [user] email = <ID>+<LOGIN>@users.noreply.github.com
+[includeIf "gitdir:~/@Projects/bitbucket.org/"]
+  path = ~/.gitconfig.bitbucket   # [user] email = <EMAIL>
 ```
 
 ## Claude Code
