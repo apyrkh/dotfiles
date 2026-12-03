@@ -29,12 +29,10 @@ return {
       "scss",
     },
   },
-  ts_ls = {
-    settings = {
-      javascript = { preferences = { quotePreference = "double" } },
-      typescript = { preferences = { quotePreference = "double" } },
-    },
-  },
+  -- native TypeScript 7 server (`tsc --lsp`), replaces ts_ls
+  -- 7.0.2 gaps: few code actions; documentHighlight (]w / [w) finds only
+  -- keywords, not symbols, when the project path contains "@" — use * / # there
+  tsc = {},
   -- nvim-lspconfig default already prefers <root>/node_modules/.bin/biome
   -- biome = { cmd = { vim.fn.getcwd() .. "/node_modules/.bin/biome", "lsp-proxy" }, },
   biome = {},
