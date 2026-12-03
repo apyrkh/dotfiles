@@ -37,11 +37,3 @@ path=("$BUN_INSTALL/bin" "$HOME/.local/bin" "$HOME/.local/share/fnm" $path)
 if [[ -d "$HOMEBREW_PREFIX/opt/libpq/bin" ]]; then
   path=("$HOMEBREW_PREFIX/opt/libpq/bin" $path)
 fi
-
-# JetBrains Toolbox shell scripts (goland, webstorm) — only exist when Toolbox's
-# "Shell scripts" option is on, so guard on the directory.
-toolbox_scripts="$HOME/Library/Application Support/JetBrains/Toolbox/scripts"
-if [[ -d "$toolbox_scripts" ]]; then
-  path+=("$toolbox_scripts")
-fi
-unset toolbox_scripts

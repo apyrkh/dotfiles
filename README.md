@@ -70,9 +70,6 @@ battery maintain 70-80    # keep the charge in a band
 battery maintain stop
 ```
 
-In JetBrains Toolbox, enable **Shell scripts** to get `goland` / `webstorm` on
-`PATH` — `.zshenv` picks the directory up automatically once it exists.
-
 ## Git
 
 ```bash
