@@ -12,7 +12,7 @@ case "$os" in
     source "$script_dir/scripts/install-mac.sh"
     ;;
   Linux)
-    # Linux support is scoped to Ubuntu (matching .devcontainer's base image).
+    # Linux support is scoped to Ubuntu (matching tests/docker's base image).
     # Fail loudly here instead of somewhere deep inside an apt-get call.
     if ! grep -qE '^(ID|ID_LIKE)=.*ubuntu' /etc/os-release 2>/dev/null; then
       echo "Error: Linux support is Ubuntu-only" >&2

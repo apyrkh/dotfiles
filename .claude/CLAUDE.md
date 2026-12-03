@@ -14,7 +14,7 @@ The `files=()` array in `scripts/symlinks.sh` is the source of truth for managed
 - `home/.config/zsh/scripts/` — shell utility scripts
 - `home/.claude/` — global Claude Code config (`CLAUDE.md`, `statusline.js`, tracked `agents/`, tracked `skills/`), tracked **per-entry**, not as a whole directory — the rest of `~/.claude/` (settings.json, keybindings.json, hooks/, vendor agents/skills) is machine state or third-party installs and stays untracked
 - `scripts/` — `install-mac.sh`/`install-ubuntu.sh` (per-platform package installers), `install-common.sh` (installers that are identical everywhere: oh-my-zsh, Claude Code, agy — put anything platform-independent here rather than in both platform scripts) and `symlinks.sh` (idempotent linking; its `obsolete=()` array prunes links this repo no longer manages)
-- `.devcontainer/` and `tests/` — disposable Dev Container and bootstrap smoke tests; never test provisioning against the local home
+- `tests/` — bootstrap smoke tests; `tests/docker/Dockerfile` is the disposable Ubuntu image (CI builds it, `docker run` it for an interactive shell); never test provisioning against the local home
 - `docs/storage.md` — storage layout notes
 - `docs/tldr/` — one short usage-notes file per installed CLI tool, linked from README's Docs section. `docs/tldr/README.md` is the entry point: it holds any routing table across multiple tldr files (e.g. "which tool for which task"), so both a human and Claude can find the right file without opening every one.
 
