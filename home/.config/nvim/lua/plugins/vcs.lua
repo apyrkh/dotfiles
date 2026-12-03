@@ -34,20 +34,19 @@ return {
     },
   },
   {
+    -- diff viewer for Neogit's `d` popup; also standalone via :CodeDiff
+    "esmuellert/codediff.nvim",
+    cmd = "CodeDiff",
+    keys = {
+      { "<leader>vw", "<cmd>CodeDiff<CR>",             desc = "Diff Working Tree" },
+      { "<leader>vc", "<cmd>CodeDiff HEAD~1 HEAD<CR>", desc = "Diff Last Commit" },
+    },
+  },
+  {
     "NeogitOrg/neogit",
     dependencies = {
       "nvim-lua/plenary.nvim",
-      {
-        "sindrets/diffview.nvim",
-        opts = {
-          -- TODO: ui.icons
-          -- signs = {
-          --   fold_closed = "",
-          --   fold_open = "",
-          --   done = "✓",
-          -- },
-        },
-      },
+      "esmuellert/codediff.nvim",
 
       -- Only one of these is needed, not both.
       -- "nvim-telescope/telescope.nvim",
@@ -65,7 +64,7 @@ return {
         kind = "vsplit",
       },
       integrations = {
-        diffview = true,
+        codediff = true,
         fzf_lua = true,
       },
       -- TODO: ui.icons

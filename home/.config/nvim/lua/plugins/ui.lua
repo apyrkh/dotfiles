@@ -240,6 +240,5 @@ return {
         desc = "Make It Rain"
       },
     },
-    opts = {},
   }
 }
