@@ -34,7 +34,6 @@ return {
   -- keywords, not symbols, when the project path contains "@" — use * / # there
   tsc = {},
   -- nvim-lspconfig default already prefers <root>/node_modules/.bin/biome
-  -- biome = { cmd = { vim.fn.getcwd() .. "/node_modules/.bin/biome", "lsp-proxy" }, },
   biome = {},
   graphql = {},
 }

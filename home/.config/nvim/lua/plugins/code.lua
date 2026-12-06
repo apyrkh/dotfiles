@@ -180,6 +180,8 @@ return {
       require("mason").setup()
       require("mason-lspconfig").setup({
         ensure_installed = vim.tbl_keys(servers),
+        -- default enables every Mason package with an LSP mode (e.g. stylua)
+        automatic_enable = vim.tbl_keys(servers),
       })
 
       -- conform.nvim formatters aren't LSP servers (mason-lspconfig skips them),
