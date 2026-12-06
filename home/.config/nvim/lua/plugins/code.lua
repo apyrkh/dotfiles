@@ -53,7 +53,8 @@ return {
         sh              = { "shfmt" },
         bash            = { "shfmt" },
 
-        ["_"]           = { "lsp" },
+        -- filetypes without a formatter above: format with the LSP server
+        ["_"]           = { lsp_format = "fallback" },
       },
 
       -- match dotfiles style (2 spaces); CLI args override project config files
@@ -186,7 +187,7 @@ return {
       -- lazy load — so call check_install() directly below.
       local mason_tool_installer = require("mason-tool-installer")
       mason_tool_installer.setup({
-        ensure_installed = { "eslint_d", "prettierd", "prettier", "pgformatter", "stylua", "shfmt" },
+        ensure_installed = { "eslint_d", "prettierd", "prettier", "pgformatter", "stylua", "shfmt", "shellcheck" },
       })
       mason_tool_installer.check_install()
     end,
