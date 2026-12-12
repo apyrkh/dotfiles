@@ -25,7 +25,12 @@ vim.keymap.set("n", "n", "'Nn'[v:searchforward].'zzzv'", { silent = true, expr =
 vim.keymap.set("n", "N", "'nN'[v:searchforward].'zzzv'", { silent = true, expr = true, desc = "Prev Search" })
 vim.keymap.set({ "x", "o" }, "n", "'Nn'[v:searchforward]", { silent = true, expr = true, desc = "Next Search" })
 vim.keymap.set({ "x", "o" }, "N", "'nN'[v:searchforward]", { silent = true, expr = true, desc = "Prev Search" })
-vim.keymap.set("n", "<esc>", "<cmd>noh<CR><esc>", { silent = true, desc = "Clear Highlight" })
+-- <C-l> is taken by window nav, so <esc> also does the default CTRL-L multicursor clear
+vim.keymap.set("n", "<esc>", function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+  return "<esc>"
+end, { silent = true, expr = true, desc = "Clear Highlight and Multicursors" })
 
 -- Edit (move lines / indent)
 -- Alt instead of Shift keeps built-in J (join) and K (docs) in Visual mode
