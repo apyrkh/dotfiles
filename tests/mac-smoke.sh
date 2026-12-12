@@ -17,7 +17,7 @@ cat > "$temporary_dir/bin/brew" <<'EOF'
 set -euo pipefail
 printf '%s\n' "$*" >> "$BREW_LOG"
 case "$1" in
-  tap|install) ;;
+  tap|trust|install) ;;
   *) printf 'Unexpected brew command: %s\n' "$*" >&2; exit 1 ;;
 esac
 EOF

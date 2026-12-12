@@ -23,10 +23,16 @@ brew install libheif            # heic decoding (iphone photos)
 # === cli ===
 brew install mtr                # my trace route
 
+# === ios dev ===
+brew install cocoapods          # iOS native deps for Expo/React Native builds; Xcode itself comes from the App Store
+brew install openjdk            # Java for maestro (needs 17+); not linked to /usr/bin/java, so point JAVA_HOME at brew's openjdk
+brew tap mobile-dev-inc/tap
+brew trust --formula mobile-dev-inc/tap/maestro
+brew install mobile-dev-inc/tap/maestro   # mobile UI tests; the plain `maestro` cask is another product
+
 # === apps ===
 brew install --cask google-drive
 brew install --cask notion
-brew install --cask chatgpt
 brew install --cask adobe-acrobat-reader
 brew install --cask iina
 brew install --cask obs
