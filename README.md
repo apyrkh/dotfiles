@@ -63,9 +63,6 @@ copilot         # /login on first run
 codex login
 gh auth login
 
-peon-ping-setup           # https://www.peonping.com
-peon trainer on
-
 battery maintain 70-80    # keep the charge in a band
 battery maintain stop
 ```

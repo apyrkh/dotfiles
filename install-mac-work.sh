@@ -29,8 +29,6 @@ if ! command -v devcontainer &>/dev/null; then
 fi
 
 # === fun / misc ===
-brew tap peonping/tap
-brew install peon-ping          # https://www.peonping.com — run `peon-ping-setup` once
 brew install cowsay
 brew install fortune
 
