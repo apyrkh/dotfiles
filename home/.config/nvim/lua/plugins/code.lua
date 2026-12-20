@@ -33,19 +33,19 @@ return {
       -- },
 
       formatters_by_ft = {
-        javascript      = { "biome", "eslint_d", "prettierd", "prettier", stop_after_first = true },
-        javascriptreact = { "biome", "eslint_d", "prettierd", "prettier", stop_after_first = true },
-        typescript      = { "biome", "eslint_d", "prettierd", "prettier", stop_after_first = true },
-        typescriptreact = { "biome", "eslint_d", "prettierd", "prettier", stop_after_first = true },
+        javascript      = { "biome", "bun_fmt", "prettierd", stop_after_first = true },
+        javascriptreact = { "biome", "bun_fmt", "prettierd", stop_after_first = true },
+        typescript      = { "biome", "bun_fmt", "prettierd", stop_after_first = true },
+        typescriptreact = { "biome", "bun_fmt", "prettierd", stop_after_first = true },
 
-        json            = { "biome", "prettierd", "prettier", stop_after_first = true },
-        jsonc           = { "biome", "prettierd", "prettier", stop_after_first = true },
+        json            = { "biome", "bun_fmt", "prettierd", stop_after_first = true },
+        jsonc           = { "biome", "bun_fmt", "prettierd", stop_after_first = true },
 
-        css             = { "biome", "prettierd", "prettier", stop_after_first = true },
-        scss            = { "biome", "prettierd", "prettier", stop_after_first = true },
-        html            = { "biome", "prettierd", "prettier", stop_after_first = true },
+        css             = { "biome", "bun_fmt", "prettierd", stop_after_first = true },
+        scss            = { "biome", "bun_fmt", "prettierd", stop_after_first = true },
+        html            = { "biome", "bun_fmt", "prettierd", stop_after_first = true },
 
-        markdown        = { "prettierd", "prettier", stop_after_first = true },
+        markdown        = { "bun_fmt", "prettierd", stop_after_first = true },
 
         sql             = { "pg_format", stop_after_first = true },
 
@@ -57,8 +57,16 @@ return {
         ["_"]           = { lsp_format = "fallback" },
       },
 
-      -- match dotfiles style (2 spaces); CLI args override project config files
       formatters = {
+        bun_fmt = {
+          command = "bun",
+          args = { "fmt", "--no-script", "--stdin-filepath", "$FILENAME" },
+          stdin = true,
+        },
+        -- only in projects with a Biome config; otherwise it always wins over bun_fmt
+        biome = { require_cwd = true },
+
+        -- match dotfiles style (2 spaces); CLI args override project config files
         stylua = { prepend_args = { "--indent-type", "Spaces", "--indent-width", "2" } },
         shfmt = { prepend_args = { "-i", "2", "-ci" } },
       },
@@ -189,7 +197,7 @@ return {
       -- lazy load — so call check_install() directly below.
       local mason_tool_installer = require("mason-tool-installer")
       mason_tool_installer.setup({
-        ensure_installed = { "eslint_d", "prettierd", "prettier", "pgformatter", "stylua", "shfmt", "shellcheck" },
+        ensure_installed = { "prettierd", "pgformatter", "stylua", "shfmt", "shellcheck" },
       })
       mason_tool_installer.check_install()
     end,
