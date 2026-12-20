@@ -13,6 +13,7 @@ files=(
     ".claude/CLAUDE.md"
     ".claude/skills/bun-performance"
     ".claude/skills/media-compress"
+    ".claude/skills/skill-shape"
     ".claude/statusline.js"
     ".config/git/ignore"
     ".config/nvim"
