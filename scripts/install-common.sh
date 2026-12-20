@@ -22,6 +22,17 @@ if ! fnm exec --using=default node --version &>/dev/null; then
     fnm default lts-latest
 fi
 
+# Playwright's Chromium — a pinned build that Playwright drives instead of the
+# installed Chrome (~110 MB, in the ms-playwright cache). Each Playwright version
+# wants its own revision: a project on another version still needs
+# `npx playwright install chromium` once in that project.
+pw_cache="$HOME/Library/Caches/ms-playwright"
+[[ "$(uname -s)" == "Linux" ]] && pw_cache="$HOME/.cache/ms-playwright"
+if ! compgen -G "$pw_cache/chromium*" >/dev/null; then
+    echo "==> Installing Playwright Chromium..."
+    fnm exec --using=default npx --yes playwright install chromium
+fi
+
 # AI CLIs — Claude Code and agy ship installers; Copilot and Codex are npm
 # packages. (macOS `claude` cask is the desktop app, not this.)
 if ! command -v claude &>/dev/null; then
