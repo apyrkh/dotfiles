@@ -40,7 +40,8 @@ return {
       --   NeogitCommitMessage = true,
       -- },
       filetypes = {
-        ["*"] = true,
+        ["*"] = true, -- also text files (markdown, yaml, ...), which are off by default
+        env = false,  -- keep secrets out of Copilot
       },
       -- should_attach = function(buf_id)
       --   local bt = vim.bo[buf_id].buftype
