@@ -14,6 +14,7 @@ echo "==> [macOS/Home] Installing personal media & gaming apps..."
 
 # === media processing ===
 brew install ffmpeg             # video/audio processing
+brew install sox                # audio editing, effects, recording
 brew install ghostscript        # pdf processing
 brew install pngquant           # lossy png compression
 brew install jpegoptim          # jpeg compression
@@ -35,6 +36,7 @@ brew install --cask google-drive
 brew install --cask notion
 brew install --cask adobe-acrobat-reader
 brew install --cask iina
+brew install --cask ocenaudio           # audio editor with waveform view
 brew install --cask obs
 brew install --cask upscayl
 brew install --cask openmtp             # android-file-transfer

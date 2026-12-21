@@ -12,7 +12,7 @@ die()  { printf 'Error: %s\n' "$*" >&2; exit 1; }
 files=(
     ".claude/CLAUDE.md"
     ".claude/skills/bun-performance"
-    ".claude/skills/media-compress"
+    ".claude/skills/media"
     ".claude/skills/skill-shape"
     ".claude/statusline.js"
     ".config/git/ignore"
@@ -64,6 +64,7 @@ done
 # this repo are removed; real files are left alone.
 obsolete=(
     ".claude/skills/compress-media"
+    ".claude/skills/media-compress"
     ".zprofile"
 )
 
