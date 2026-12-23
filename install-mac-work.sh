@@ -28,6 +28,16 @@ if ! command -v devcontainer &>/dev/null; then
     bun add --global @devcontainers/cli   # `devcontainer up`/`exec`
 fi
 
+# === media processing ===
+# used by the `media` skill, which symlinks.sh links on every machine
+brew install ffmpeg             # video/audio processing
+brew install sox                # audio editing, effects, recording
+brew install ghostscript        # pdf processing
+brew install pngquant           # lossy png compression
+brew install jpegoptim          # jpeg compression
+brew install webp               # cwebp/dwebp; was a transitive dep, now explicit
+brew install libheif            # heic decoding (iphone photos)
+
 # === fun / misc ===
 brew install cowsay
 brew install fortune

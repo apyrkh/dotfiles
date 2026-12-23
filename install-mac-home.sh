@@ -12,15 +12,6 @@ fi
 
 echo "==> [macOS/Home] Installing personal media & gaming apps..."
 
-# === media processing ===
-brew install ffmpeg             # video/audio processing
-brew install sox                # audio editing, effects, recording
-brew install ghostscript        # pdf processing
-brew install pngquant           # lossy png compression
-brew install jpegoptim          # jpeg compression
-brew install webp               # cwebp/dwebp; was a transitive dep, now explicit
-brew install libheif            # heic decoding (iphone photos)
-
 # === cli ===
 brew install mtr                # my trace route
 

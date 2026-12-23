@@ -13,4 +13,6 @@ This skill is a router, not a manual. The routing table and all commands live in
 Read `~/.dotfiles/docs/tldr/README.md`, then **read only the tldr file that matches the file type
 and task** — not the others. Read a second one only if the task needs two tools.
 
+If the tool is not installed, say so and suggest the install command; do not install it unasked.
+
 Follow the rules and limits stated in `docs/tldr/README.md` — they are not repeated here.
