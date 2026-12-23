@@ -15,10 +15,13 @@ files=(
     ".claude/skills/media"
     ".claude/skills/skill-shape"
     ".claude/statusline.js"
+    ".codex/AGENTS.md"
     ".config/git/ignore"
     ".config/nvim"
     ".config/wezterm"
     ".config/zsh"
+    ".copilot/copilot-instructions.md"
+    ".gemini/AGENTS.md"
     ".gitconfig"
     ".vimrc"
     ".zshenv"
@@ -58,17 +61,13 @@ for file in "${files[@]}"; do
     info "Linked: ~/$file"
 done
 
-# Paths this repo used to manage. Their links would dangle forever on machines
-# installed before the file was dropped (zsh silently skips a dangling
-# ~/.zprofile - which is how Homebrew fell off PATH). Only links pointing into
-# this repo are removed; real files are left alone.
-obsolete=(
-    ".claude/skills/compress-media"
-    ".claude/skills/media-compress"
-    ".zprofile"
-)
+# Paths this repo used to manage; add one here when you drop it from files=(),
+# and clear the list once every machine has run this script. Only links pointing
+# into this repo are removed; real files are left alone.
+obsolete=()
 
-for file in "${obsolete[@]}"; do
+# ${a[@]+...}: macOS bash 3.2 treats an empty array as unset under `set -u`
+for file in ${obsolete[@]+"${obsolete[@]}"}; do
     target_path="$HOME/$file"
     if [[ -L "$target_path" ]] && [[ "$(readlink "$target_path")" == "$source_home/"* ]]; then
         rm "$target_path"
