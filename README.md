@@ -69,9 +69,9 @@ ssh-add ~/.ssh/id_ed25519_personal
 ```gitconfig
 # ~/.gitconfig.local (untracked)
 [user]
-email = <EMAIL>                 # default; leave out to set an email per folder
+  email = <EMAIL>                 # default; leave out to set an email per folder
 [includeIf "gitdir:~/@Projects/bitbucket.org/"]
-path = ~/.gitconfig.bitbucket   # [user] email = <EMAIL>
+  path = ~/.gitconfig.bitbucket   # [user] email = <EMAIL>
 ```
 
 Repos with an `apyrkh/...` GitHub remote always use the no-reply email from `~/.gitconfig.personal`.
