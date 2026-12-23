@@ -5,6 +5,7 @@ tool you need, the commands work as-is.
 
 ## Developer Tools
 
+- `brew` — [brew.md](brew.md)
 - `gh` — [gh.md](gh.md)
 
 ## Backup

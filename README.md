@@ -17,21 +17,15 @@ bottom.
 ```text
 .
 ├── install.sh                 # Tier 1: base CLI layer (any machine)
-├── install-mac-work.sh        # Tier 2: install.sh + macOS work GUI apps & Docker
-├── install-mac-home.sh        # Tier 3: install-mac-work.sh + personal media/gaming apps
+├── install-mac-work.sh        # Tier 2: install.sh + macOS work GUI apps, Docker & media tools
+├── install-mac-home.sh        # Tier 3: install-mac-work.sh + personal apps & games
 ├── scripts/
 │   ├── install-mac.sh         # brew install: CLI tools & runtimes
 │   ├── install-ubuntu.sh      # apt-get + curl installers (DevContainers/Ubuntu)
-│   ├── install-common.sh      # platform-independent: oh-my-zsh, claude, agy
-│   └── symlinks.sh            # symlinks zsh, neovim, wezterm, git config into $HOME
+│   ├── install-common.sh      # platform-independent: Bun, Node.js, Playwright Chromium, AI CLIs, oh-my-zsh
+│   └── symlinks.sh            # links zsh, neovim, wezterm, git, AI rules & skills into $HOME
 └── home/                      # tracked dotfiles/config that get symlinked
 ```
-
-| Script | Does |
-| --- | --- |
-| `./install.sh` | Detects OS (macOS / Ubuntu), runs `scripts/install-mac.sh` or `scripts/install-ubuntu.sh`, then `scripts/install-common.sh` and `scripts/symlinks.sh`. Any machine, incl. DevContainers/CI. |
-| `./install-mac-work.sh` | `install.sh` + macOS work GUI apps & Docker/Colima. macOS only. |
-| `./install-mac-home.sh` | `install-mac-work.sh` + personal media/gaming apps. macOS only. |
 
 Each tier is a strict superset of the previous one — and `source`s the tier below it.
 
@@ -58,13 +52,11 @@ Everything below needs a human — logins, or a one-time setup command the
 installer can't do for you.
 
 ```bash
+agy             # sign in on first run
 claude          # /login on first run
-copilot         # /login on first run
 codex login
+copilot         # /login on first run
 gh auth login
-
-battery maintain 70-80    # keep the charge in a band
-battery maintain stop
 ```
 
 ## Git
@@ -72,10 +64,6 @@ battery maintain stop
 ```bash
 ssh-keygen -t ed25519 -C "your_email@example.com" -f ~/.ssh/id_ed25519_personal
 ssh-add ~/.ssh/id_ed25519_personal
-
-# legacy RSA key (if needed)
-ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
-ssh-add ~/.ssh/id_rsa
 ```
 
 Email per host folder; git refuses to commit anywhere else. Later include wins.
@@ -91,10 +79,18 @@ Email per host folder; git refuses to commit anywhere else. Later include wins.
   path = ~/.gitconfig.bitbucket   # [user] email = <EMAIL>
 ```
 
-## Claude Code
+## AI CLIs
 
-`symlinks.sh` deploys `~/.claude/CLAUDE.md`, `statusline.js`, and tracked
-skills. Two things stay machine-specific and untracked:
+`home/AGENTS.md` holds the global rules for every AI CLI. `symlinks.sh` links it
+to the path each tool reads:
+
+- Antigravity (`agy`): `~/.gemini/AGENTS.md`
+- Claude Code: `~/.claude/CLAUDE.md`
+- Codex: `~/.codex/AGENTS.md`
+- Copilot CLI: `~/.copilot/copilot-instructions.md`
+
+For Claude Code it also links `statusline.js` and the tracked skills. Two things
+stay machine-specific and untracked:
 
 ```json
 // ~/.claude/settings.json
@@ -106,44 +102,8 @@ skills. Two things stay machine-specific and untracked:
 claude mcp add --transport http --scope user context7 https://mcp.context7.com/mcp
 ```
 
-## Homebrew
-
-<details>
-    <summary>Brew Cheat Sheet</summary>
-
-```sh
-brew install <package>         # Install a package
-brew upgrade                   # Upgrade all packages
-brew upgrade <package>         # Upgrade a specific package
-
-brew uninstall <package>       # Uninstall a package
-brew cleanup                   # Remove outdated versions
-
-brew tap                       # List tapped repositories
-brew tap <user/repo>           # Add (tap) a third-party repository
-brew untap <user/repo>         # Remove (untap) a tapped repository
-
-brew doctor                    # Check system for potential issues
-brew config                    # Show Homebrew system configuration
-brew outdated                  # List outdated packages
-brew list                      # List installed formulae
-brew list --cask               # List installed casks (GUI apps)
-brew leaves --installed-on-request  # Top-level packages you asked for
-brew missing                   # List formulae with missing dependencies
-brew uses --installed <pkg>    # What depends on a package
-
-brew services list             # Show background services managed by Homebrew
-brew services start <service>  # Start a background service
-brew services stop <service>   # Stop a service
-```
-</details>
-
 ## Docs
 
 - [Storage layout](docs/storage.md)
 - [Browsers](docs/browsers.md) — Safari vs Chrome roles, bookmarks
 - [tldr notes](docs/tldr/) — quick usage examples for installed CLI tools
-
-## Misc
-
-- Make file executable: `chmod +x FILENAME`
