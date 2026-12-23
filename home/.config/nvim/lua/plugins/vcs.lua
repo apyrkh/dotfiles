@@ -26,6 +26,7 @@ return {
       { "<leader>vP", function() require("gitsigns").preview_hunk_inline() end,                desc = "Preview Hunk (inline)" },
       { "<leader>vd", function() require("gitsigns").diffthis() end,                           desc = "Diff This" },
       { "<leader>vD", function() require("gitsigns").diffthis("~") end,                        desc = "Diff This (~)" },
+      { "<leader>vr", "<cmd>Gitsigns diff --patch<CR>",                                        desc = "Review All Changes" },
     },
     opts = {
       -- current_line_blame = true,

@@ -35,5 +35,4 @@ return {
   tsc = {},
   -- nvim-lspconfig default already prefers <root>/node_modules/.bin/biome
   biome = {},
-  graphql = {},
 }
