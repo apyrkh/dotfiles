@@ -23,6 +23,7 @@ files=(
     ".copilot/copilot-instructions.md"
     ".gemini/AGENTS.md"
     ".gitconfig"
+    ".gitconfig.personal"
     ".vimrc"
     ".zshenv"
     ".zshrc"

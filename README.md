@@ -66,18 +66,16 @@ ssh-keygen -t ed25519 -C "your_email@example.com" -f ~/.ssh/id_ed25519_personal
 ssh-add ~/.ssh/id_ed25519_personal
 ```
 
-Email per host folder; git refuses to commit anywhere else. Later include wins.
-
 ```gitconfig
 # ~/.gitconfig.local (untracked)
 [user]
-  name = <NAME>
-  useConfigOnly = true
-[includeIf "gitdir:~/@Projects/github.com/"]
-  path = ~/.gitconfig.github      # [user] email = <ID>+<LOGIN>@users.noreply.github.com
+email = <EMAIL>                 # default; leave out to set an email per folder
 [includeIf "gitdir:~/@Projects/bitbucket.org/"]
-  path = ~/.gitconfig.bitbucket   # [user] email = <EMAIL>
+path = ~/.gitconfig.bitbucket   # [user] email = <EMAIL>
 ```
+
+Repos with an `apyrkh/...` GitHub remote always use the no-reply email from `~/.gitconfig.personal`.
+Add the remote before the first commit. All other emails live in `~/.gitconfig.local`; without a default there, git refuses to commit.
 
 ## AI CLIs
 

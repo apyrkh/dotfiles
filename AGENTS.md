@@ -21,7 +21,7 @@ The `files=()` array in `scripts/symlinks.sh` is the source of truth for managed
 
 ## Key Conventions
 
-- **No machine-specific secrets in repo.** Git identity lives in `~/.gitconfig.local` (not tracked). Machine-specific Zsh overrides go in `~/.zshrc.local` (not tracked).
+- **No machine-specific secrets in repo.** Git emails live in `~/.gitconfig.local` (not tracked); the only tracked one is the public GitHub no-reply address in `home/.gitconfig.personal`. Machine-specific Zsh overrides go in `~/.zshrc.local` (not tracked).
 - **Nvim plugins** are organized in `lua/plugins/` by category: `ai`, `code`, `editor`, `files`, `navigation`, `ui`, `vcs`, `workflow`.
 - **Neovim-only tooling** (LSP servers, `conform.nvim` formatters like `prettierd`/`pgformatter`) is installed by Mason from inside `home/.config/nvim/lua/plugins/code.lua`, not by `scripts/install-mac.sh`/`scripts/install-ubuntu.sh` — it's cross-platform already and shouldn't be duplicated per-OS. `mason-tool-installer`'s own `VimEnter` auto-install races the plugin's own lazy-load, so `code.lua` calls `check_install()` itself right after `setup()`.
 - **CI** (`.github/workflows/bootstrap.yml`) builds the full Ubuntu bootstrap in Docker. It ignores `home/.config/nvim/**`, `docs/**` and `**.md` on purpose — Neovim config changes are frequent and can't break the installer; use "Run workflow" to check them on demand.

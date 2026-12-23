@@ -1,7 +1,15 @@
 [user]
-  # These values are set in ~/.gitconfig.local
+  name = Aliaksandr Pyrkh
+  # No guessed email: without a default in ~/.gitconfig.local, git refuses to commit
+  useConfigOnly = true
 [include]
   path = ~/.gitconfig.local
+
+# The last value wins, so keep these after ~/.gitconfig.local.
+[includeIf "hasconfig:remote.*.url:git@github*:apyrkh/**"]
+  path = ~/.gitconfig.personal
+[includeIf "hasconfig:remote.*.url:https://github.com/apyrkh/**"]
+  path = ~/.gitconfig.personal
 
 [core]
   editor = nvim
