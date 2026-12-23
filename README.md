@@ -66,16 +66,50 @@ ssh-keygen -t ed25519 -C "your_email@example.com" -f ~/.ssh/id_ed25519_personal
 ssh-add ~/.ssh/id_ed25519_personal
 ```
 
+Identity is picked by remote URL, so it does not matter where a repo is cloned.
+`~/.gitconfig` sets the name and no email. Emails come from untracked files:
+
 ```gitconfig
 # ~/.gitconfig.local (untracked)
-[user]
-  email = <EMAIL>                 # default; leave out to set an email per folder
-[includeIf "gitdir:~/@Projects/bitbucket.org/"]
-  path = ~/.gitconfig.bitbucket   # [user] email = <EMAIL>
+
+# General rules first, specific last: the last value wins.
+[includeIf "hasconfig:remote.*.url:git@github*:*/**"]
+  path = ~/.gitconfig.personal
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+  path = ~/.gitconfig.personal
+[includeIf "hasconfig:remote.*.url:git@github*:<ORG>/**"]
+  path = ~/.gitconfig.org
+[includeIf "hasconfig:remote.*.url:https://github.com/<ORG>/**"]
+  path = ~/.gitconfig.org
+
+# Work org uses its own SSH key: "github-org" is a Host alias in ~/.ssh/config.
+[url "git@github-org:<ORG>/"]
+  insteadOf = git@github.com:<ORG>/
 ```
 
-Repos with an `apyrkh/...` GitHub remote always use the no-reply email from `~/.gitconfig.personal`.
-Add the remote before the first commit. All other emails live in `~/.gitconfig.local`; without a default there, git refuses to commit.
+```gitconfig
+# ~/.gitconfig.org (untracked)
+[user]
+  name = <NAME>    # only if it differs from the default
+  email = <EMAIL>
+```
+
+Example: config files in the order Git reads them (the last value wins):
+
+```text
+~/.gitconfig
+├── name, useConfigOnly
+├── ~/.gitconfig.local
+│   ├── any GitHub repo  → ~/.gitconfig.personal   (tracked, no-reply)
+│   ├── any Bitbucket    → ~/.gitconfig.bitbucket  (own rule, not shown)
+│   └── GitHub <ORG>     → ~/.gitconfig.org
+└── own GitHub repos     → ~/.gitconfig.personal
+
+<repo>/.git/config       wins over everything
+```
+
+A repo without a matching remote has no email, so git refuses to commit.
+Add the remote first, or set `user.email` in that repo.
 
 ## AI CLIs
 
