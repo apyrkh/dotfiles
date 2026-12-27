@@ -14,6 +14,10 @@ echo "==> [macOS/Home] Installing personal media & gaming apps..."
 
 # === cli ===
 brew install mtr                # my trace route
+brew install hcloud             # Hetzner Cloud CLI
+if ! command -v wrangler &>/dev/null; then
+    bun add --global wrangler   # Cloudflare Workers CLI
+fi
 
 # === ios dev ===
 brew install cocoapods          # iOS native deps for Expo/React Native builds; Xcode itself comes from the App Store
